@@ -1,0 +1,23 @@
+@use 'mixins' as m;
+
+@include m.font-face('ChakraPetch', '../fonts/ChakraPetch-Light', 300);
+@include m.font-face('ChakraPetch', '../fonts/ChakraPetch-Medium', 500);
+@include m.font-face('ChakraPetch', '../fonts/ChakraPetch-SemiBold', 600);
+
+@mixin font-chackrapetch-light {
+  font-family: 'ChakraPetch', sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+@mixin font-chackrapetch-medium {
+  font-family: 'ChakraPetch', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+@mixin font-chackrapetch-semibold {
+  font-family: 'ChakraPetch', sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}

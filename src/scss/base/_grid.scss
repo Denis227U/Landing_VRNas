@@ -1,0 +1,16 @@
+@use 'vars' as v;
+@use 'mixins' as m;
+
+$-column-gap: 30px;
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: $-column-gap;
+}
