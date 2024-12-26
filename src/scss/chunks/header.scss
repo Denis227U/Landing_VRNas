@@ -3,4 +3,98 @@
 @use '../base/fonts' as f;
 
 .header {
+  $class: &;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+
+  height: 114px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  @include m.transition;
+
+  @include m.bp-down(sm) {
+    height: 72px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    display: block;
+    inset: 0;
+    background-color: rgba(v.$color-black-light, 0.7);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    @include m.transition;
+  }
+
+  &--scroll {
+    height: 90px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    @include m.transition;
+
+    @include m.bp-down(sm) {
+      height: 56px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    &::before {
+      opacity: 1;
+    }
+
+    & #{$class}__nav {
+      @include m.bp-down(sm) {
+        // height: calc(100vh - 56px);
+      }
+    }
+  }
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    @include m.transition;
+  }
+
+  &__logo-wrp {
+    flex-grow: 1;
+    display: flex;
+
+    @include m.bp-down(sm) {
+      flex-grow: 0;
+    }
+  }
+
+  &__nav {
+    flex-grow: 1;
+
+    @include m.bp-down(sm) {
+      background-color: rgba(v.$color-black-light, 0.95);
+      position: fixed;
+      left: -100%;
+      bottom: 0;
+      height: 100vh;
+      width: 100%;
+      z-index: 97;
+      @include m.transition;
+    }
+
+    &--active {
+      @include m.bp-down(sm) {
+        left: 0;
+      }
+    }
+  }
+  &__burger {
+    @include m.bp-down(sm) {
+      flex-grow: 0;
+    }
+  }
 }

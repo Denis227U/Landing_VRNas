@@ -77,13 +77,12 @@
   transition: all v.$transition-time v.$transition-style;
 }
 
-@mixin lgradient($colorLeft: v.$color-blue, $colorRight: v.$color-purple) {
-  background: -webkit-gradient(
-    linear,
-    left top,
-    right top,
-    from($colorLeft),
-    to($colorRight)
-  );
+@mixin l-gradient($colorLeft: v.$color-blue, $colorRight: v.$color-purple) {
   background: linear-gradient(90deg, $colorLeft 0, $colorRight 100%);
+}
+
+@mixin l-gradient-dark {
+  background: linear-gradient(v.$color-black-light, v.$color-black-light) 50%
+      50% / calc(100% - 2px) calc(100% - 2px) no-repeat,
+    linear-gradient(90deg, rgba(#fff, 0.3) 0, transparent 100%);
 }

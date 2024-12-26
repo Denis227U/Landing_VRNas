@@ -8,6 +8,10 @@
   box-sizing: inherit;
 }
 
+:root {
+  color-scheme: light dark;
+}
+
 html {
   box-sizing: border-box;
 }
@@ -21,6 +25,7 @@ body {
   font-size: v.$base-font-size;
   line-height: v.$base-line-height;
   color: v.$text-primary;
+  background-color: v.$color-black;
 }
 
 img {
@@ -44,7 +49,19 @@ p {
   margin: 0;
   padding: 0;
   line-height: v.$base-line-height;
-  font-weight: 500;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+}
+
+p {
+  font-weight: 300;
 }
 
 ul,
@@ -65,6 +82,14 @@ ol {
   overflow-y: hidden;
 }
 
+main {
+  margin-top: 114px;
+
+  @include m.bp-down(sm) {
+    margin-top: 72px;
+  }
+}
+
 .reset-link {
   @include m.reset-link;
 }
@@ -73,16 +98,6 @@ ol {
   @include m.reset-button;
 }
 
-body {
-  background-color: #4e2222;
-}
-
-.font-light {
-  @include f.font-chackrapetch-light;
-}
-.font-medium {
-  @include f.font-chackrapetch-medium;
-}
-.font-semibold {
-  @include f.font-chackrapetch-semibold;
-}
+// @include f.font-chackrapetch-light;
+// @include f.font-chackrapetch-medium;
+// @include f.font-chackrapetch-semibold;
