@@ -6,6 +6,11 @@
   position: relative;
   z-index: 1;
   overflow-x: clip;
+  padding-bottom: 250px;
+
+  @include m.bp-down(sm) {
+    padding-bottom: 0;
+  }
 
   &::before {
     content: '';
