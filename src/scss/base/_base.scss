@@ -83,10 +83,10 @@ ol {
 }
 
 main {
-  margin-top: 114px;
+  padding-top: 114px;
 
   @include m.bp-down(sm) {
-    margin-top: 72px;
+    padding-top: 72px;
   }
 }
 
