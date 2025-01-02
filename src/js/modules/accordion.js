@@ -1,5 +1,3 @@
-import { toggleAttribute } from '../utils/toggleAttribute.js';
-
 export function createAccordion(
   accordionClass,
   itemClass,
@@ -12,8 +10,9 @@ export function createAccordion(
 
   accordionItems.forEach((elem) => {
     if (elem.classList.contains(itemActiveClass)) {
-      console.log(elem);
-      elem.children[1].style.height = elem.children[1].scrollHeight + 'px';
+      const collapseContent = elem.querySelector(`.${contentClass}`);
+
+      collapseContent.style.height = collapseContent.scrollHeight + 'px';
     }
   });
 
@@ -32,23 +31,28 @@ export function createAccordion(
 
   const closeAllDrops = (button, dropDown) => {
     accordionItems.forEach((elem) => {
-      if (elem.children[0] !== button && elem.children[1] !== dropDown) {
-        const closedBtn = elem.children[0].children[0];
+      const elemBtn = elem.querySelector(`.${itemButtonClass}`);
+      const elemDropdown = elem.querySelector(`.${contentClass}`);
 
-        close(elem.children[0], elem.children[1], elem);
-        closedBtn.setAttribute('aria-expanded', 'false');
+      if (elemBtn !== button && elemDropdown !== dropDown) {
+        const collapseContent = elem.querySelector(`.${contentClass}`);
+
+        close(elemBtn, collapseContent, elem);
+        elemBtn.setAttribute('aria-expanded', 'false');
       }
     });
   };
 
   const accordionEvent = (event) => {
     const target = event.target;
+
     if (target.closest(`.${itemButtonClass}`)) {
       const parent = target.closest(`.${itemClass}`);
       const content = parent.querySelector(`.${contentClass}`);
+
       parent.classList.contains(itemActiveClass)
-        ? close(target, content, parent)
-        : open(target, content, parent);
+        ? close(target.closest(`.${itemButtonClass}`), content, parent)
+        : open(target.closest(`.${itemButtonClass}`), content, parent);
     }
   };
 
