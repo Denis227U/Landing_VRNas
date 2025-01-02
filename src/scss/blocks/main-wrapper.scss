@@ -1,0 +1,23 @@
+@use '../base/mixins' as m;
+
+.main-wrapper {
+  overflow-x: clip;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    // 769px - 1220px
+    width: clamp(420px, calc(100vw * (316 / 451) - (53584px / 451)), 736px);
+    height: clamp(246px, calc(100vw * (108 / 451) + (27894px / 451)), 354px);
+    max-height: 355px;
+    background: url('@img/icons/top-wave.svg') no-repeat;
+
+    @include m.bp-down(sm) {
+      display: none;
+    }
+  }
+}

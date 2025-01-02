@@ -2,13 +2,15 @@
 <html lang="en">
   @@include('html/head.html',{ "title":"VRNas" })
   <body>
-    @@include('html/header.html',{})
-    <main aria-label="Site content">
-      @@include('html/blocks/hero.html',{})
-      @@include('html/blocks/advantages.html',{})
-      @@include('html/blocks/about-us.html',{})
-    </main>
-    @@include('html/footer.html',{})
+    <div class="main-wrapper">
+      @@include('html/header.html',{})
+      <main aria-label="Site content">
+        @@include('html/blocks/hero.html',{})
+        @@include('html/blocks/advantages.html',{})
+        @@include('html/blocks/about-us.html',{})
+      </main>
+      @@include('html/footer.html',{})
+    </div>
     <script src="js/app.min.js"></script>
   </body>
 </html>
