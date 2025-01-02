@@ -3,6 +3,7 @@ import { isWebp } from './utils/isWebp.js';
 import { mobileMenu } from './modules/mobile-menu.js';
 import { scrollHeader } from './modules/header.js';
 import { ourService } from './modules/our-service.js';
+import { chooseUs } from './modules/choose-us.js';
 
 document.addEventListener('DOMContentLoaded', init);
 
@@ -12,4 +13,5 @@ function init() {
   mobileMenu();
   scrollHeader();
   ourService();
+  chooseUs();
 }
