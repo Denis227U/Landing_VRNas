@@ -1,0 +1,61 @@
+@use '../base/mixins' as m;
+
+.video-btn {
+  position: relative;
+  // 769px - 992px
+  width: clamp(146px, calc(100vw * (50 / 223) - (5892px / 223)), 196px);
+  height: clamp(98px, calc(100vw * (30 / 223) - (1216px / 223)), 128px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #21232e;
+  overflow: hidden;
+
+  &:hover {
+    .video-btn__preview {
+      scale: 1.1;
+    }
+
+    &::before {
+      scale: 1.1;
+    }
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: 2;
+    width: 28px;
+    height: 28px;
+    background: url('@img/icons/play-video.svg') no-repeat;
+    @include m.transition;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle,
+      rgba(24, 24, 27, 0.1) 0%,
+      rgba(24, 24, 27, 0.3) 65%,
+      rgba(24, 24, 27, 1) 100%
+    );
+    opacity: 0;
+    @include m.transition;
+  }
+
+  &__preview {
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    @include m.transition;
+  }
+}
