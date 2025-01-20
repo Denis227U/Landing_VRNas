@@ -13,6 +13,7 @@ export const path = {
     fonts: `${buildFolder}/fonts/`,
     data: `${buildFolder}/data/`,
     favicon: `${buildFolder}/`,
+    video: `${buildFolder}/video`,
   },
   src: {
     js: `${srcFolder}/js/app.js`,
@@ -24,6 +25,7 @@ export const path = {
     html: `${srcFolder}/*.html`,
     data: `${srcFolder}/data/**/*.*`,
     favicon: `${srcFolder}/favicon/*.*`,
+    video: `${srcFolder}/video/*.*`,
   },
   watch: {
     js: `${srcFolder}/js/**/*.js`,

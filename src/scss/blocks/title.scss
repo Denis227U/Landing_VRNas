@@ -25,5 +25,14 @@
     font-size: clamp(32px, calc(100vw * (16 / 351) - (1072px / 351)), 48px);
     line-height: 121%;
     letter-spacing: -0.01em;
+    color: v.$text-secondary;
+  }
+
+  &--center {
+    align-items: center;
+
+    #{$class}__secondary {
+      text-align: center;
+    }
   }
 }

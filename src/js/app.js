@@ -4,6 +4,7 @@ import { mobileMenu } from './modules/mobile-menu.js';
 import { scrollHeader } from './modules/header.js';
 import { ourService } from './modules/our-service.js';
 import { chooseUs } from './modules/choose-us.js';
+import { getStarted } from './modules/get-started.js';
 
 document.addEventListener('DOMContentLoaded', init);
 
@@ -14,4 +15,5 @@ function init() {
   scrollHeader();
   ourService();
   chooseUs();
+  getStarted();
 }

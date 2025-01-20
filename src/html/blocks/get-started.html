@@ -1,0 +1,58 @@
+<section class="get-started" aria-labelledby="getStartedTitle">
+  <div class="get-started__container container">
+    <div class="get-started__title title title--center">
+      <h2 class="title__primary" id="getStartedTitle">How to get started</h2>
+      <h3 class="title__secondary">
+        Bringing Your Virtual Reality Dreams to Life
+      </h3>
+    </div>
+
+    <div class="get-started__video">
+      <div class="get-started__video-desc">
+        <span class="get-started__video-chip">VR Service</span>
+        <span class="get-started__video-title">How to get started</span>
+      </div>
+      <!-- playsinline="auto" - предзагрузка -->
+      <!-- playsinline="metadata" - только мета данные -->
+      <!-- playsinline="none" - без предзагрузки -->
+      <video
+        id="getStartedVideoTogglePlay"
+        class="get-started__video-viewer"
+        poster="img/get_started/video-preview.jpg"
+        preload="none"
+        width="100%"
+        playsinline="metadata"
+      >
+        <source src="video/wearing_vr_glass.webm" type="video/webm" />
+        <source src="video/wearing_vr_glass.mp4" type="video/mp4" />
+        <p>Your browser doesn't support HTML video.</p>
+      </video>
+
+      <svg
+        class="get-started__video-play-icon"
+        role="presentation"
+        aria-hidden="true"
+      >
+        <use xlink:href="img/sprite.svg#icon-play-video-blur"></use>
+      </svg>
+
+      <div class="get-started__video-controls video-controls">
+        <button
+          type="button"
+          class="video-controls__play-btn reset-button video-controls__play-btn--toggle"
+          title="Toggle Play"
+          aria-label="Play or pause video"
+          aria-controls="getStartedVideoTogglePlay"
+        >
+          ►
+        </button>
+
+        <div class="video-controls__progress" title="Jump-to">
+          <div class="video-controls__progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#" class="get-started__link btn reset-link">GET STARTED</a>
+  </div>
+</section>
