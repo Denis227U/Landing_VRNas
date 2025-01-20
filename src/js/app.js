@@ -6,6 +6,7 @@ import { ourService } from './modules/our-service.js';
 import { chooseUs } from './modules/choose-us.js';
 import { getStarted } from './modules/get-started.js';
 import { testimonial } from './modules/testimonial.js';
+import { partners } from './modules/partners.js';
 
 document.addEventListener('DOMContentLoaded', init);
 
@@ -18,4 +19,5 @@ function init() {
   chooseUs();
   getStarted();
   testimonial();
+  partners();
 }
