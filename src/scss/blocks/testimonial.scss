@@ -1,0 +1,285 @@
+@use '../base/vars' as v;
+@use '../base/mixins' as m;
+@use '../base/fonts' as f;
+
+.testimonial {
+  padding-bottom: 100px;
+
+  &__container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    @include m.bp-down(sm) {
+      flex-direction: column;
+      gap: 30px;
+      padding: 0;
+    }
+  }
+
+  &__title {
+    position: absolute;
+    z-index: 9;
+    top: 8%;
+    left: 50%;
+    translate: -50% 0;
+    width: 60%;
+    padding-left: 15px;
+    padding-right: 15px;
+
+    @include m.bp-down(sm) {
+      position: static;
+      translate: 0 0;
+      width: 60%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @include m.bp-down(xs) {
+      width: 100%;
+    }
+  }
+  &__image-wrapper {
+    position: relative;
+  }
+  &__image {
+    width: 100%;
+    // height: 100%;
+    object-fit: contain;
+    // position: absolute;
+    // left: 55%;
+    // translate: -50% 0;
+
+    @include m.bp-down(sm) {
+      // position: absolute;
+      width: 1000px;
+      height: 1000px;
+      object-fit: cover;
+    }
+  }
+  &__clients {
+  }
+  &__client {
+    $class: &;
+    display: inline-flex;
+    gap: 20px;
+    position: absolute;
+    z-index: 1;
+    @include m.transition;
+
+    &:hover {
+      #{$class}-btn {
+        &::after {
+          opacity: 1;
+        }
+      }
+    }
+
+    &--active {
+      z-index: 10;
+      #{$class}-btn {
+        &::before {
+          opacity: 1;
+        }
+        &::after {
+          opacity: 1;
+        }
+      }
+
+      #{$class}-body {
+        scale: 1 1;
+      }
+    }
+
+    &-btn {
+      position: relative;
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url('@img/icons/testimonial-client-btn.svg');
+
+      &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 101%;
+        height: 101%;
+        opacity: 0;
+        border-radius: 50%;
+        background: linear-gradient(70deg, v.$color-blue, v.$color-purple);
+        @include m.transition;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        z-index: 2;
+        top: 50%;
+        left: 50%;
+        width: 90%;
+        height: 50%;
+        background: linear-gradient(
+          98.54deg,
+          rgba(v.$color-blue, 0.8) 0.72%,
+          rgba(v.$color-purple, 0.8) 90.69%
+        );
+        filter: blur(10px);
+        border-radius: 88% 12% 88% 12% / 20% 37% 63% 80%;
+        transform: translate(-50%, -50%) rotate(-20deg);
+        opacity: 0;
+        @include m.transition;
+      }
+    }
+
+    &-img {
+      width: 51px;
+      height: 51px;
+      border-radius: 50%;
+      border: 1px solid v.$color-black;
+      z-index: 3;
+      user-select: none;
+    }
+
+    &-body {
+      scale: 1 0;
+      position: absolute;
+      left: 95px;
+      translate: 0 calc(-50% + 75px / 2);
+      padding: 18px 20px 18px 30px;
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: start;
+      background: url('@img/testimonial/clients/client_bg.png') 0 0 / 100% 100%
+        no-repeat;
+      @include m.transition;
+
+      @include m.bp-down(xs) {
+        width: calc(100vw - 75px - 30px - 20px);
+      }
+    }
+
+    &-text {
+      font-size: 12px;
+      margin-bottom: 5px;
+      user-select: none;
+    }
+
+    &-name {
+      font-size: 13px;
+      position: relative;
+      user-select: none;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          v.$color-blue 0,
+          v.$color-purple 100%
+        );
+      }
+
+      span {
+        color: v.$text-secondary;
+      }
+    }
+
+    &-1 {
+      top: 22%;
+      left: 5%;
+
+      @include m.bp-down(md) {
+        top: 21%;
+      }
+
+      @include m.bp-down(xs) {
+        top: 12%;
+      }
+    }
+
+    &-2 {
+      bottom: 10%;
+      right: 15%;
+
+      @include m.bp-down(md) {
+        bottom: 9%;
+      }
+
+      @include m.bp-down(xs) {
+        bottom: 6%;
+        left: 6%;
+        right: unset;
+      }
+    }
+
+    &-3 {
+      bottom: 27%;
+      left: 10%;
+
+      @include m.bp-down(md) {
+        bottom: 26%;
+      }
+
+      @include m.bp-down(xs) {
+        bottom: 17%;
+        left: 61%;
+      }
+    }
+
+    &-4 {
+      top: 45%;
+      right: 12%;
+
+      @include m.bp-down(md) {
+        right: 11%;
+      }
+
+      @include m.bp-down(xs) {
+        left: 15%;
+        top: 27%;
+        right: unset;
+      }
+    }
+
+    &-5 {
+      top: 25%;
+      right: 28%;
+
+      @include m.bp-down(md) {
+        top: 24%;
+      }
+
+      @include m.bp-down(xs) {
+        top: 20%;
+        right: 20%;
+      }
+    }
+
+    &-6 {
+      bottom: 25.5%;
+      left: 46%;
+
+      @include m.bp-down(md) {
+        bottom: 25%;
+      }
+
+      @include m.bp-down(xs) {
+        bottom: 24%;
+        left: 20%;
+      }
+    }
+  }
+}
