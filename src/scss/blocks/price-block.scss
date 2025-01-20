@@ -1,0 +1,41 @@
+@use '../base/vars' as v;
+@use '../base/mixins' as m;
+@use '../base/fonts' as f;
+
+.price-block {
+  padding: 20px;
+  border-width: 1px;
+  border-style: solid;
+  border-image: linear-gradient(to right, #19b5f1, #ca6aeb) 1;
+  background-color: v.$color-black-light;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__desc {
+    font-size: 14px;
+    text-align: center;
+    @include f.font-chackrapetch-medium;
+  }
+
+  &__value-block {
+    margin-bottom: 14px;
+  }
+
+  &__value {
+    font-size: 60px;
+    line-height: 110%;
+    color: v.$text-secondary;
+    @include f.font-chackrapetch-semibold;
+  }
+
+  &__link {
+    width: 182px;
+    margin-bottom: 14px;
+  }
+
+  &__guarantees {
+    font-size: 12px;
+    line-height: 12px;
+  }
+}
