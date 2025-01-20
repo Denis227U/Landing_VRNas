@@ -4,6 +4,8 @@ export function createAccordion(
   contentClass,
   itemButtonClass,
   itemActiveClass,
+  openCb,
+  closeCb,
 ) {
   const accordion = document.querySelector(`.${accordionClass}`);
   const accordionItems = document.querySelectorAll(`.${itemClass}`);
@@ -18,13 +20,21 @@ export function createAccordion(
 
   const open = (button, dropDown, item) => {
     closeAllDrops(button, dropDown);
-    dropDown.style.height = dropDown.scrollHeight + 'px';
+    if (!openCb) {
+      dropDown.style.height = dropDown.scrollHeight + 'px';
+    } else {
+      openCb(button, dropDown, item);
+    }
     item.classList.add(itemActiveClass);
     button.setAttribute('aria-expanded', 'true');
   };
 
   const close = (button, dropDown, item) => {
-    dropDown.style.height = '';
+    if (!closeCb) {
+      dropDown.style.height = '';
+    } else {
+      closeCb(button, dropDown, item);
+    }
     item.classList.remove(itemActiveClass);
     button.setAttribute('aria-expanded', 'false');
   };
