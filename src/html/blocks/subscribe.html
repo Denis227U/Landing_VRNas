@@ -1,0 +1,29 @@
+<section class="subscribe" aria-labelledby="subscribeTitle">
+  <div class="subscribe__container container">
+    <h2 id="subscribeTitle" class="subscribe__title">
+      Subscribe to our newsletter for latest updates
+    </h2>
+
+    <form class="subscribe__form">
+      <div class="subscribe__textfield textfield textfield--icon">
+        <input
+          id="subscribeFormEmail"
+          class="textfield__input"
+          name="email"
+          type="email"
+          placeholder="Email address"
+          required
+        />
+        <label for="subscribeFormEmail" class="textfield__label"
+          >Enter your email address
+          <span class="textfield__label-required">*</span></label
+        >
+      </div>
+      <button class="subscribe__btn reset-button">
+        <svg class="subscribe__send-icon" aria-label="Send message">
+          <use xlink:href="img/sprite.svg#icon-support--message-send"></use>
+        </svg>
+      </button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,87 @@
+@use '../base/vars' as v;
+@use '../base/mixins' as m;
+@use '../base/fonts' as f;
+
+.subscribe {
+  padding-bottom: 64px;
+
+  &__container {
+    padding: 38px 74px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(90deg, #0cbaf1 0, #e95ce9 100%);
+    border-radius: 4px;
+
+    @include m.bp-down(md) {
+      padding: 28px 40px;
+    }
+
+    @include m.bp-down(md) {
+      flex-direction: column;
+    }
+
+    @include m.bp-down(xs) {
+      padding: 20px 15px;
+    }
+  }
+
+  &__title {
+    flex-grow: 1;
+    max-width: 530px;
+    font-size: 40px;
+    line-height: 145%;
+    letter-spacing: -0.01em;
+    color: v.$text-secondary;
+    @include f.font-chackrapetch-semibold;
+
+    @include m.bp-down(md) {
+      font-size: 28px;
+    }
+
+    @include m.bp-down(sm) {
+      text-align: center;
+      line-height: 130%;
+    }
+  }
+
+  &__form {
+    flex-shrink: 0;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(v.$color-white, 0.07);
+    width: 365px;
+
+    @include m.bp-down(xs) {
+      width: 100%;
+    }
+  }
+
+  &__textfield {
+    flex-grow: 1;
+  }
+
+  &__btn {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(v.$color-white, 0.2);
+    flex-shrink: 0;
+    border: none;
+    outline: none;
+
+    &:focus {
+      border: 2px solid v.$color-form-focus;
+    }
+  }
+
+  &__send-icon {
+    width: 13.3px;
+    height: 13.3px;
+  }
+}
