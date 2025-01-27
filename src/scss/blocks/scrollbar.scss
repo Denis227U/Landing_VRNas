@@ -1,0 +1,16 @@
+@use '../base/vars' as v;
+
+.scrollbar {
+  &::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+    background-color: rgba(v.$color-white, 0.12);
+  }
+
+  &::-webkit-scrollbar {
+    width: 2px;
+    background-color: rgba(v.$color-white, 0.12);
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(v.$color-white, 0.8);
+  }
+}

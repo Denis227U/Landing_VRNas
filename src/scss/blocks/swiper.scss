@@ -1,0 +1,28 @@
+@use '../base/vars' as v;
+@use '../base/mixins' as m;
+
+.swiper {
+  &-pagination-bullets {
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &-pagination-bullet {
+    background-color: rgba(v.$color-white, 0.8);
+    width: 9px;
+    height: 3px;
+    border-radius: 32px;
+    transition: all 0.5s ease-in;
+    margin: 0 !important;
+
+    &-active {
+      background-color: v.$color-white;
+      width: 17px;
+      transition: all 0.5s ease-in-out;
+      margin: 0 !important;
+    }
+  }
+}
