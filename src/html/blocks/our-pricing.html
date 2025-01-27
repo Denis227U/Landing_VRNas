@@ -15,7 +15,7 @@
       <div class="our-pricing__content-border"></div>
       <div class="our-pricing__inner">
         <ul class="our-pricing__features-list">
-          <li class="our-pricing__feature">
+          <li class="our-pricing__feature" id="firstPricingFeature">
             <svg
               class="our-pricing__feature-icon"
               role="presentation"
@@ -23,7 +23,12 @@
             >
               <use xlink:href="img/sprite.svg#icon-pricing-cloud"></use>
             </svg>
-            <h4 class="our-pricing__feature-title">Customizable Packages</h4>
+            <h4
+              class="our-pricing__feature-title"
+              aria-labelledby="firstPricingFeature"
+            >
+              Customizable Packages
+            </h4>
             <p class="our-pricing__feature-desc">
               We understand that each project is unique, so we offer
               customizable packages to ensure that you get the services you need
@@ -32,7 +37,7 @@
             </p>
           </li>
 
-          <li class="our-pricing__feature">
+          <li class="our-pricing__feature" id="secondPricingFeature">
             <svg
               class="our-pricing__feature-icon"
               role="presentation"
@@ -40,7 +45,12 @@
             >
               <use xlink:href="img/sprite.svg#icon-pricing-cloud"></use>
             </svg>
-            <h4 class="our-pricing__feature-title">Flexible Payment Options</h4>
+            <h4
+              class="our-pricing__feature-title"
+              aria-labelledby="secondPricingFeature"
+            >
+              Flexible Payment Options
+            </h4>
             <p class="our-pricing__feature-desc">
               We offer flexible payment options to make it easy for you to get
               started with our services. We accept various payment methods,
@@ -49,7 +59,7 @@
             </p>
           </li>
 
-          <li class="our-pricing__feature">
+          <li class="our-pricing__feature" id="thirdPricingFeature">
             <svg
               class="our-pricing__feature-icon"
               role="presentation"
@@ -57,7 +67,12 @@
             >
               <use xlink:href="img/sprite.svg#icon-pricing-cloud"></use>
             </svg>
-            <h4 class="our-pricing__feature-title">Satisfaction Guarantee</h4>
+            <h4
+              class="our-pricing__feature-title"
+              aria-labelledby="thirdPricingFeature"
+            >
+              Satisfaction Guarantee
+            </h4>
             <p class="our-pricing__feature-desc">
               We stand behind our services and are committed to ensuring that
               you are completely satisfied with the final product. If for any
@@ -82,7 +97,12 @@
 
           <span class="price-block__value">$<span>99</span></span>
         </div>
-        <a href="#" class="price-block__link btn reset-link">GET STARTED</a>
+        <a
+          href="#"
+          class="price-block__link btn reset-link"
+          aria-label="Go to our pricing plan page"
+          >GET STARTED</a
+        >
         <span class="price-block__guarantees">30 Days Moneyback Guarantee</span>
       </div>
     </div>

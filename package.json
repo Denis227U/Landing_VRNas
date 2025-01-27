@@ -44,6 +44,9 @@
     "webpack": "^5.70.0",
     "webpack-stream": "^7.0.0"
   },
+  "dependencies": {
+    "swiper": "^11.2.1"
+  },
   "browserslist": [
     "last 1 version",
     "> 1%",
